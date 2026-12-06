@@ -23,7 +23,7 @@
 ```mermaid
 flowchart LR
   L4["<b>L4 · Device Ports</b><br/>UniXNU-device-template<br/>UniXNU-qvanise · uefi-qvanise"]
-  L3["<b>L3 · Generic Drivers</b><br/>metal2adreno (MIT)<br/>QcomMemorySetup"]
+  L3["<b>L3 · Generic Drivers</b><br/>metal2adreno · QcomMemorySetup<br/>QcomUfs · QcomAppsSmmu"]
   L2["<b>L1–L2 · Core &amp; SoC</b><br/>XNU Patch Series<br/>Shared SoC Base"]
   L0["<b>L0 · HIL &amp; Lanes</b><br/>VeloBench · VeloKit"]
 
@@ -39,6 +39,8 @@ flowchart LR
 | :--- | :---: | :---: | :--- |
 | [**metal2adreno**](https://github.com/VeloXNU/metal2adreno) | L3 | `MIT` | Clean-room pure C11 native `Metal.framework` → Adreno A7xx+ Direct PM4 driver & AIR→NIR→`ir3` compiler |
 | [**QcomMemorySetup**](https://github.com/VeloXNU/QcomMemorySetup) | L3 | `BSD-2-Clause-Patent` | Generic Qualcomm >4 GiB physical RAM discovery probe, UEFI DXE & XNU adoption driver |
+| [**QcomUfs**](https://github.com/VeloXNU/QcomUfs) | L3 | `BSD-2-Clause-Patent` | Portable JEDEC UFSHCI & Qualcomm UFS storage driver (Verified-Root, Direct DMA, `ReadAheadCache`) |
+| [**QcomAppsSmmu**](https://github.com/VeloXNU/QcomAppsSmmu) | L3 | `BSD-2-Clause-Patent` | Decoupled Qualcomm APPS SMMU Stage-1 takeover & multi-client stream manager |
 | [**UniXNU-device-template**](https://github.com/VeloXNU/UniXNU-device-template) | L4 | `BSD-2-Clause-Patent` | Turnkey Format-2 device skeleton + read-only Android hardware harvester |
 | [**UniXNU-qvanise**](https://github.com/VeloXNU/UniXNU-qvanise) | L4 | `BSD-2-Clause-Patent` | Reference SM8650 port (`qvanise`, blob-free with SHA-256 local staging) |
 | [**uefi-qvanise**](https://github.com/VeloXNU/uefi-qvanise) | L4 | `BSD-2-Clause-Patent` | Reference Mu/UEFI integration, TOML `boot-args` loader & `30s/45s` Guard Watchdog |
