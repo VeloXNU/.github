@@ -1,0 +1,34 @@
+# VeloXNU Architecture & Decomposition Roadmap
+
+## 1. Design Goal
+
+VeloXNU is structured so that adding a new Qualcomm Snapdragon device requires **data and device-tree configuration (`board.toml` + `.dts`) rather than copying and patching C/C++ drivers**. At the same time, it remains 100% compatible with the upstream [UniXNU](https://github.com/UniXNU/UniXNU) federated `board.toml` / `feeds.toml` / `porting.toml` conventions.
+
+## 2. Five-Layer Architecture
+
+### Layer 0 — Hardware-in-the-Loop & Multi-Agent Tooling
+- **`VeloBench`**: Serialized per-device execution queue (`fastboot boot` only), USB topology (`usb_ports`) filtering so multi-device hosts never cross-talk, 7-layer Sahara/EDL auto-recovery, `RAMCON` + USB CDC-ACM (`QcomDwc3`) + camera evidence capture, and React web console.
+- **`VeloKit`**: Multi-agent workspace isolator (`lane start` with git worktrees and `params.override.toml`), Gate 1 local contract verifier (`pack`), Gate 2 hardware runner (`run`), and tamper-proof Gate 3 merger (`promote` reads raw `dump.bin` directly instead of trusting lane reports).
+
+### Layer 1 — Core Build & XNU Patch Series
+- Tracks upstream `UniXNU` OS profiles (`ipados-27.0.1-24A446`, etc.) and exports kernel changes strictly as ordered `.patch` series against Apple OSS `xnu` tags (`zba1:` compressed `boot-args`, `QcomExtMemKpi` external memory slot, SMP/AMP/wait-loop fixes).
+
+### Layer 2 — Shared SoC Platform (`UniXNU-sm8650-common`, Phase 2 Extraction)
+- Consolidates SoC-wide resources currently incubated in `UniXNU-qvanise`:
+  - `sm8650.dtsi` and 2-cluster CPU topology (`CPUCP SCMI`)
+  - Centralized TLMM Summary IRQ (`INTID 240`) + PDC + SPMI arbiter
+  - ADSP PAS + GLINK/QRTR IPC stack & Gunyah Apps SMMU safe-mapping policy
+  - GCC/GDSC + RPMh clock/power tables
+
+### Layer 3 — Pluggable Generic Component Drivers
+- **`metal2adreno`** *(published, MIT)*: Clean-room pure C11 native `Metal.framework` plugin & Direct PM4 Adreno A7xx+ driver + AIR→NIR→`ir3` compiler (no Metal→Vulkan runtime translation layer), using Mesa `25.0.7` pure-C `nir`/`ir3`/`fdl`.
+- **`QcomMemorySetup`** *(published)*: Cross-SoC (`SM8250`/`SM8550`/`SM8650`/`SM8750`) >4 GiB memory adoption kit (Android capture probe + UEFI DXE + XNU kernel driver + ASan/UBSan host suite).
+- **Phase 2 Component Extractions** *(incubating in `UniXNU-qvanise`)*:
+  - `Adreno750` (36-bit `TCR2.PS`, `kind=16`, HWSCHED, `>80`-IB packet splitting)
+  - `QcomWcn7850` (Wi-Fi 7 `ath12k` + Hamilton BT 5.4, pin/PCIe driven by DTS)
+  - `QcomAudioAndSensors` (ADSP AudioReach + SEE HID bridge + pluggable codec/touch tables)
+  - `Sm8650DpuDisplay` (zero-copy `dpu-scanout` + parameterized Dual-DSI VFP/HFP refresh switching)
+
+### Layer 4 — Thin Device Repositories & Harvesters
+- **`UniXNU-device-template`**: Format-2 template repository + `veloxnu-android-harvester.sh`.
+- **`UniXNU-qvanise`** & **`uefi-qvanise`**: Flagship reference SM8650 port.
