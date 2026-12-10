@@ -23,13 +23,22 @@
 ```mermaid
 flowchart LR
   L4["<b>L4 · Device Ports</b><br/>UniXNU-device-template<br/>UniXNU-qvanise · uefi-qvanise"]
-  L3["<b>L3 · Generic Drivers &amp; UI</b><br/>metal2adreno · QcomMemorySetup<br/>QcomUfs · QcomAppsSmmu · VeloBootUI"]
+  L3["<b>L3 · Generic Drivers &amp; UI</b><br/>metal2adreno · QcomMemorySetup · QcomUsbLink<br/>QcomUfs · QcomAppsSmmu · VeloBootUI"]
   L2["<b>L1–L2 · Core &amp; SoC</b><br/>XNU Patch Series<br/>Shared SoC Base"]
   L0["<b>L0 · HIL &amp; Lanes</b><br/>VeloBench · VeloKit"]
 
   L4 --> L3 --> L2
   L0 -. "Pack / Run / Promote" .-> L4
 ```
+
+---
+
+## Supported Devices
+
+| Device | SoC / GPU | Target OS | Support Summary | Port &amp; Detailed Report |
+| :--- | :--- | :--- | :--- | :--- |
+| **nubia Pad Pro (`qvanise`)** | Snapdragon 8 Gen 3 (`SM8650` / Adreno 750) | `iPadOS 27.0.1` | Full >4 GiB RAM, Native Metal 120Hz GPU, DPU VSYNC, Multi-Touch, Dual Camera, 4-Speaker Audio &amp; Mic, Wi-Fi 7, BT 5.4, SEE Sensors, UFS 4.0, USB 3-Log | [**UniXNU-qvanise**](https://github.com/VeloXNU/UniXNU-qvanise) · [Detailed Report](https://github.com/VeloXNU/UniXNU-qvanise/blob/main/docs/PROGRESS-REPORT-REV45.md) |
+| *Add Your Device* | Snapdragon `SM8250–SM8750+` | `iOS / iPadOS` | Format-2 `board.toml` + Android Harvester + reusable L3 drivers | [**UniXNU-device-template**](https://github.com/VeloXNU/UniXNU-device-template) |
 
 ---
 
@@ -42,6 +51,7 @@ flowchart LR
 | [**QcomUfs**](https://github.com/VeloXNU/QcomUfs) | L3 | `BSD-2-Clause-Patent` | Portable JEDEC UFSHCI & Qualcomm UFS storage driver (Verified-Root, Direct DMA, `ReadAheadCache`) |
 | [**QcomAppsSmmu**](https://github.com/VeloXNU/QcomAppsSmmu) | L3 | `BSD-2-Clause-Patent` | Decoupled Qualcomm APPS SMMU Stage-1 takeover & multi-client stream manager |
 | [**VeloBootUI**](https://github.com/VeloXNU/VeloBootUI) | L3 | `BSD-2-Clause-Patent` | Freestanding C99 32-bit framebuffer boot progress UI library (adaptive layout, console, ASan/UBSan) |
+| [**QcomUsbLink**](https://github.com/VeloXNU/QcomUsbLink) | L3 | `BSD-2-Clause-Patent` | Universal dual-mode Qualcomm DWC3 USB3 &amp; 3-log (`firmware`/`kernel`/`ios`) LZ4/CRC32C module |
 | [**UniXNU-device-template**](https://github.com/VeloXNU/UniXNU-device-template) | L4 | `BSD-2-Clause-Patent` | Turnkey Format-2 device skeleton + read-only Android hardware harvester |
 | [**UniXNU-qvanise**](https://github.com/VeloXNU/UniXNU-qvanise) | L4 | `BSD-2-Clause-Patent` | Reference SM8650 port (`qvanise`, blob-free with SHA-256 local staging) |
 | [**uefi-qvanise**](https://github.com/VeloXNU/uefi-qvanise) | L4 | `BSD-2-Clause-Patent` | Reference Mu/UEFI integration, TOML `boot-args` loader & `30s/45s` Guard Watchdog |
