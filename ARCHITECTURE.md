@@ -11,7 +11,7 @@ VeloXNU is structured so that adding a new Qualcomm Snapdragon device requires *
 - **`VeloKit`**: Multi-agent workspace isolator (`lane start` with git worktrees and `params.override.toml`), Gate 1 local contract verifier (`pack`), Gate 2 hardware runner (`run`), and tamper-proof Gate 3 merger (`promote` reads raw `dump.bin` directly instead of trusting lane reports).
 
 ### Layer 1 — Core Build & XNU Patch Series
-- Tracks upstream `UniXNU` OS profiles (`ipados-27.0.1-24A446`, etc.) and exports kernel changes strictly as ordered `.patch` series against Apple OSS `xnu` tags (`zba1:` compressed `boot-args`, `QcomExtMemKpi` external memory slot, SMP/AMP/wait-loop fixes).
+- Tracks upstream `UniXNU` OS profiles (`ipados-27.2.1-24B156`, `ipados-27.0.1-24A446`, etc.) and exports kernel changes strictly as ordered `.patch` series against Apple OSS `xnu` tags (including native 16KB XNU `12377` backport, `8 GiB` `SHARED_REGION_SIZE_ARM64`, `zba1:` compressed `boot-args`, `QcomExtMemKpi` external memory slot, SMP/AMP/scheduler fixes).
 
 ### Layer 2 — Shared SoC Platform (`UniXNU-sm8650-common`, Phase 2 Extraction)
 - Consolidates SoC-wide resources currently incubated in `UniXNU-qvanise`:
@@ -21,7 +21,7 @@ VeloXNU is structured so that adding a new Qualcomm Snapdragon device requires *
   - GCC/GDSC + RPMh clock/power tables
 
 ### Layer 3 — Pluggable Generic Component Drivers
-- **`metal2adreno`** *(published, MIT)*: Clean-room pure C11 native `Metal.framework` plugin & Direct PM4 Adreno A7xx+ driver + AIR→NIR→`ir3` compiler (no Metal→Vulkan runtime translation layer), using Mesa `25.0.7` pure-C `nir`/`ir3`/`fdl`.
+- **`metal2adreno`** *(published, MIT · 100% stack)*: Clean-room pure C11 native `Metal.framework` plugin & Direct PM4 Adreno A7xx+ driver + AIR→NIR→`ir3` compiler (`ABI 11`, DPU 9.2 UBWC 4.0 direct scanout, cross-process UBWC `0x7104`, GMU 4-RB FINEGRAIN HW preemption, A750 Descriptor Prefetch, `24B156` QuartzCore quirks), using Mesa `25.0.7` pure-C `nir`/`ir3`/`fdl`.
 - **`QcomMemorySetup`** *(published)*: Cross-SoC (`SM8250`/`SM8550`/`SM8650`/`SM8750`) >4 GiB memory adoption kit (Android capture probe + UEFI DXE + XNU kernel driver + ASan/UBSan host suite).
 - **`QcomUfs`** *(published)*: Portable JEDEC UFSHCI & Qualcomm UFS storage driver (`Verified-Root`, Direct DMA, `ReadAheadCache`) with host ASan/UBSan suite.
 - **`QcomAppsSmmu`** *(published)*: Decoupled Qualcomm APPS SMMU Stage-1 takeover & multi-client stream manager for UFS, DPU, Wi-Fi, and Sensors.

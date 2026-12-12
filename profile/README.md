@@ -8,8 +8,9 @@
 
 <p align="center">
   <a href="https://github.com/VeloXNU/.github/blob/main/ARCHITECTURE.md"><img alt="Platform" src="https://img.shields.io/badge/Platform-Qualcomm%20ARM64-0284C7?style=flat-square"></a>
+  <img alt="OS" src="https://img.shields.io/badge/OS-iOS%20%2F%20iPadOS%2027.2.1%20(24B156)-0EA5E9?style=flat-square">
+  <img alt="GPU" src="https://img.shields.io/badge/GPU%20100%25-120Hz%20Pure%20C11%20Metal-2563EB?style=flat-square">
   <img alt="Memory" src="https://img.shields.io/badge/Memory-Full%20%3E4%20GiB%20RAM-059669?style=flat-square">
-  <img alt="GPU" src="https://img.shields.io/badge/GPU-Pure%20C11%20Metal-2563EB?style=flat-square">
   <a href="https://github.com/VeloXNU/.github/blob/main/PORTING-GUIDE.md"><img alt="UniXNU" src="https://img.shields.io/badge/Ecosystem-UniXNU%20Compatible-6366F1?style=flat-square"></a>
   <img alt="Safety" src="https://img.shields.io/badge/HIL-fastboot%20boot%20only-1E293B?style=flat-square">
 </p>
@@ -37,7 +38,7 @@ flowchart LR
 
 | Device | SoC / GPU | Target OS | Support Summary | Port &amp; Detailed Report |
 | :--- | :--- | :--- | :--- | :--- |
-| **nubia Pad Pro (`qvanise`)** | Snapdragon 8 Gen 3 (`SM8650` / Adreno 750) | `iPadOS 27.0.1` | Full >4 GiB RAM, Native Metal 120Hz GPU, DPU VSYNC, Multi-Touch, Dual Camera, 4-Speaker Audio &amp; Mic, Wi-Fi 7, BT 5.4, SEE Sensors, UFS 4.0, USB 3-Log | [**UniXNU-qvanise**](https://github.com/VeloXNU/UniXNU-qvanise) · [Detailed Report](https://github.com/VeloXNU/UniXNU-qvanise/blob/main/docs/PROGRESS-REPORT-REV45.md) |
+| **nubia Pad Pro (`qvanise`)** | Snapdragon 8 Gen 3 (`SM8650` / Adreno 750) | `iPadOS 27.2.1 (24B156)` | **GPU 100%** (UBWC 4.0 Direct Scanout · GMU HW Preempt · up to `119.9 FPS`), **Native 16KB XNU**, Full >4 GiB RAM, Multi-Touch, Dual Camera, Audio &amp; Mic, Wi-Fi 7, BT 5.4, Sensors, UFS 4.0 | [**UniXNU-qvanise**](https://github.com/VeloXNU/UniXNU-qvanise) · [Rev 46 Report](https://github.com/VeloXNU/UniXNU-qvanise/blob/main/docs/PROGRESS-REPORT-REV46.md) |
 | *Add Your Device* | Snapdragon `SM8250–SM8750+` | `iOS / iPadOS` | Format-2 `board.toml` + Android Harvester + reusable L3 drivers | [**UniXNU-device-template**](https://github.com/VeloXNU/UniXNU-device-template) |
 
 ---
@@ -46,14 +47,14 @@ flowchart LR
 
 | Repository | Layer | License | Purpose |
 | :--- | :---: | :---: | :--- |
-| [**metal2adreno**](https://github.com/VeloXNU/metal2adreno) | L3 | `MIT` | Clean-room pure C11 native `Metal.framework` → Adreno A7xx+ Direct PM4 driver & AIR→NIR→`ir3` compiler |
+| [**metal2adreno**](https://github.com/VeloXNU/metal2adreno) | L3 | `MIT` | **100% Native `Metal.framework` → Adreno A7xx+ GPU driver** (`UBWC 4.0`, `GMU HW Preempt`, `Descriptor Prefetch`, `ABI 11`, AIR→NIR→`ir3`) |
 | [**QcomMemorySetup**](https://github.com/VeloXNU/QcomMemorySetup) | L3 | `BSD-2-Clause-Patent` | Generic Qualcomm >4 GiB physical RAM discovery probe, UEFI DXE & XNU adoption driver |
-| [**QcomUfs**](https://github.com/VeloXNU/QcomUfs) | L3 | `BSD-2-Clause-Patent` | Portable JEDEC UFSHCI & Qualcomm UFS storage driver (Verified-Root, Direct DMA, `ReadAheadCache`) |
+| [**QcomUfs**](https://github.com/VeloXNU/QcomUfs) | L3 | `BSD-2-Clause-Patent` | Portable JEDEC UFSHCI & Qualcomm UFS storage driver (`512 KiB` bounce DMA, `128 KiB` `vroot`, `ReadAheadCache`) |
 | [**QcomAppsSmmu**](https://github.com/VeloXNU/QcomAppsSmmu) | L3 | `BSD-2-Clause-Patent` | Decoupled Qualcomm APPS SMMU Stage-1 takeover & multi-client stream manager |
 | [**VeloBootUI**](https://github.com/VeloXNU/VeloBootUI) | L3 | `BSD-2-Clause-Patent` | Freestanding C99 32-bit framebuffer boot progress UI library (adaptive layout, console, ASan/UBSan) |
 | [**QcomUsbLink**](https://github.com/VeloXNU/QcomUsbLink) | L3 | `BSD-2-Clause-Patent` | Universal dual-mode Qualcomm DWC3 USB3 &amp; 3-log (`firmware`/`kernel`/`ios`) LZ4/CRC32C module |
 | [**UniXNU-device-template**](https://github.com/VeloXNU/UniXNU-device-template) | L4 | `BSD-2-Clause-Patent` | Turnkey Format-2 device skeleton + read-only Android hardware harvester |
-| [**UniXNU-qvanise**](https://github.com/VeloXNU/UniXNU-qvanise) | L4 | `BSD-2-Clause-Patent` | Reference SM8650 port (`qvanise`, blob-free with SHA-256 local staging) |
+| [**UniXNU-qvanise**](https://github.com/VeloXNU/UniXNU-qvanise) | L4 | `BSD-2-Clause-Patent` | Reference SM8650 **`iPadOS 27.2.1 (24B156)`** 16KB XNU port (`qvanise`, blob-free, **`rev 46`**) |
 | [**uefi-qvanise**](https://github.com/VeloXNU/uefi-qvanise) | L4 | `BSD-2-Clause-Patent` | Reference Mu/UEFI integration, TOML `boot-args` loader & `30s/45s` Guard Watchdog |
 | [**VeloBench**](https://github.com/VeloXNU/VeloBench) | L0 | `BSD-2-Clause-Patent` | Brick-safe HIL testbench (`fastboot boot` only, USB port isolation, 7-layer EDL recovery, React UI) |
 | [**VeloKit**](https://github.com/VeloXNU/VeloKit) | L0 | `BSD-2-Clause-Patent` | Zero-context multi-agent lane orchestrator (`lane` → `pack` → `run` → tamper-proof `promote`) |
