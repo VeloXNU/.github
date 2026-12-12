@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/VeloXNU/.github/blob/main/ARCHITECTURE.md"><img alt="Platform" src="https://img.shields.io/badge/Platform-Qualcomm%20ARM64-0284C7?style=flat-square"></a>
-  <img alt="OS" src="https://img.shields.io/badge/OS-iOS%20%2F%20iPadOS%2027.2.1%20(24B156)-0EA5E9?style=flat-square">
+  <img alt="OS" src="https://img.shields.io/badge/OS-iPadOS%2027.2.1%20%26%2018.6.2-0EA5E9?style=flat-square">
   <img alt="GPU" src="https://img.shields.io/badge/GPU%20100%25-120Hz%20Pure%20C11%20Metal-2563EB?style=flat-square">
   <img alt="Memory" src="https://img.shields.io/badge/Memory-Full%20%3E4%20GiB%20RAM-059669?style=flat-square">
   <a href="https://github.com/VeloXNU/.github/blob/main/PORTING-GUIDE.md"><img alt="UniXNU" src="https://img.shields.io/badge/Ecosystem-UniXNU%20Compatible-6366F1?style=flat-square"></a>
@@ -38,7 +38,7 @@ flowchart LR
 
 | Device | SoC / GPU | Target OS | Support Summary | Port &amp; Detailed Report |
 | :--- | :--- | :--- | :--- | :--- |
-| **nubia Pad Pro (`qvanise`)** | Snapdragon 8 Gen 3 (`SM8650` / Adreno 750) | `iPadOS 27.2.1 (24B156)` | **GPU 100%** (UBWC 4.0 Direct Scanout · GMU HW Preempt · up to `119.9 FPS`), **Native 16KB XNU**, Full >4 GiB RAM, Multi-Touch, Dual Camera, Audio &amp; Mic, Wi-Fi 7, BT 5.4, Sensors, UFS 4.0 | [**UniXNU-qvanise**](https://github.com/VeloXNU/UniXNU-qvanise) · [Rev 46 Report](https://github.com/VeloXNU/UniXNU-qvanise/blob/main/docs/PROGRESS-REPORT-REV46.md) |
+| **nubia Pad Pro (`qvanise`)** | Snapdragon 8 Gen 3 (`SM8650` / Adreno 750) | `iPadOS 27.2.1 (24B156)` &amp; `iPadOS 18.6.2 (22G100)` | **GPU 100%** (UBWC 4.0 Direct Scanout · GMU HW Preempt · up to `120.0 FPS`), **Native 16KB XNU** + Dual-OS Profiles (`24B156` / `22G100`), Full >4 GiB RAM &amp; Peripherals | [**UniXNU-qvanise**](https://github.com/VeloXNU/UniXNU-qvanise) · [27.2.1 Report](https://github.com/VeloXNU/UniXNU-qvanise/blob/main/docs/PROGRESS-REPORT-REV46.md) · [18.6.2 Report](https://github.com/VeloXNU/UniXNU-qvanise/blob/main/docs/PROGRESS-REPORT-IPADOS18.md) |
 | *Add Your Device* | Snapdragon `SM8250–SM8750+` | `iOS / iPadOS` | Format-2 `board.toml` + Android Harvester + reusable L3 drivers | [**UniXNU-device-template**](https://github.com/VeloXNU/UniXNU-device-template) |
 
 ---

@@ -11,7 +11,7 @@ VeloXNU is structured so that adding a new Qualcomm Snapdragon device requires *
 - **`VeloKit`**: Multi-agent workspace isolator (`lane start` with git worktrees and `params.override.toml`), Gate 1 local contract verifier (`pack`), Gate 2 hardware runner (`run`), and tamper-proof Gate 3 merger (`promote` reads raw `dump.bin` directly instead of trusting lane reports).
 
 ### Layer 1 — Core Build & XNU Patch Series
-- Tracks upstream `UniXNU` OS profiles (`ipados-27.2.1-24B156`, `ipados-27.0.1-24A446`, etc.) and exports kernel changes strictly as ordered `.patch` series against Apple OSS `xnu` tags (including native 16KB XNU `12377` backport, `8 GiB` `SHARED_REGION_SIZE_ARM64`, `zba1:` compressed `boot-args`, `QcomExtMemKpi` external memory slot, SMP/AMP/scheduler fixes).
+- Tracks upstream `UniXNU` OS profiles (`ipados-27.2.1-24B156`, `ipados-27.0.1-24A446`, `ipados-18.6.2-22G100` / `xnu-11417.140.69`, etc.) and exports kernel changes strictly as ordered `.patch` series against Apple OSS `xnu` tags (including native 16KB XNU `12377` backport, `8 GiB` `SHARED_REGION_SIZE_ARM64`, `zba1:` compressed `boot-args`, `QcomExtMemKpi` external memory slot, SMP/AMP/scheduler fixes).
 
 ### Layer 2 — Shared SoC Platform (`UniXNU-sm8650-common`, Phase 2 Extraction)
 - Consolidates SoC-wide resources currently incubated in `UniXNU-qvanise`:
