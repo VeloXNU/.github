@@ -21,16 +21,17 @@ VeloXNU is structured so that adding a new Qualcomm Snapdragon device requires *
   - GCC/GDSC + RPMh clock/power tables
 
 ### Layer 3 — Pluggable Generic Component Drivers
-- **`metal2adreno`** *(published, MIT · 100% stack)*: Clean-room pure C11 native `Metal.framework` plugin & Direct PM4 Adreno A7xx+ driver + AIR→NIR→`ir3` compiler (`ABI 11`, DPU 9.2 UBWC 4.0 direct scanout, cross-process UBWC `0x7104`, GMU 4-RB FINEGRAIN HW preemption, A750 Descriptor Prefetch, `24B156` QuartzCore quirks), using Mesa `25.0.7` pure-C `nir`/`ir3`/`fdl`.
+- **`metal2adreno`** *(published, MIT · 100% stack)*: Clean-room pure C11 native `Metal.framework` plugin & Direct PM4 Adreno A750 / **A840 (`SM8850`, 18 MiB GMEM, 619-reg XML codegen, `fake_a840`)** driver + AIR→NIR→`ir3` compiler (`ABI 11`, DPU 9.2 UBWC 4.0 direct scanout, cross-process UBWC `0x7104`, GMU 4-RB FINEGRAIN HW preemption, A750 Descriptor Prefetch, `24B156` QuartzCore quirks), using Mesa `25.0.7` pure-C `nir`/`ir3`/`fdl`.
 - **`QcomMemorySetup`** *(published)*: Cross-SoC (`SM8250`/`SM8550`/`SM8650`/`SM8750`) >4 GiB memory adoption kit (Android capture probe + UEFI DXE + XNU kernel driver + ASan/UBSan host suite).
 - **`QcomUfs`** *(published)*: Portable JEDEC UFSHCI & Qualcomm UFS storage driver (`Verified-Root`, Direct DMA, `ReadAheadCache`) with host ASan/UBSan suite.
 - **`QcomAppsSmmu`** *(published)*: Decoupled Qualcomm APPS SMMU Stage-1 takeover & multi-client stream manager for UFS, DPU, Wi-Fi, and Sensors.
-- **`QcomUsbLink`** *(published)*: Universal dual-mode Qualcomm DWC3 USB3 & 3-log (`firmware`/`kernel`/`ios`) LZ4/CRC32C module with clean handoff to native `usbmuxd`.
-- **`VeloBootUI`** *(published)*: Freestanding C99 32-bit framebuffer boot progress UI library for UEFI/ABL/bare-metal.
-- **Phase 2 Component Extractions** *(incubating in `UniXNU-qvanise`)*:
+- **`QcomUsbLink`** *(published)*: Universal dual-mode Qualcomm DWC3 USB3 (`QUL_CTRL_REBOOT`, runtime mode switching) & 3-log (`firmware`/`kernel`/`ios`) LZ4/CRC32C module with clean handoff to native `usbmuxd`.
+- **`VeloBootUI`** *(published)*: Freestanding C99 32-bit framebuffer boot progress UI library **plus** `VeloBoot` Dual-OS DSU discovery (`VeloDsuDiscover`) and `1209:5642` Turbo USB Flash Mode (`VeloFlashProto` + DWC3 Raw Bulk).
+- **`QcomPeripherals`** *(extracted standalone module, ASan/UBSan host suite)*: Unified hardware-abstracted SM8650/SM8550 peripherals stack covering Wi-Fi 7 (`Ath12kWifi`), Bluetooth 5.4 (`QcaBluetooth`), Audio (`AW882xx` + `WCD939x` + `QcomAudio.driver`), TSENS v2 thermal, PMIC GLINK battery, ADSP SEE sensors, haptics, and biometrics.
+- **`QcomCamera`** *(extracted standalone module, ASan/UBSan host suite)*: Layered Qualcomm CAMSS + CSIPHY v2.2.0 (`OV13B10`/`OV20B40`) + Metal/NEON ISP + Apple `CMCapture` (`FigCaptureDevice`/`FigCaptureStream`) camera stack for iPadOS 18 & 27.
+- **`VeloLoop` & `VeloLog`** *(extracted standalone modules, ASan/UBSan host suites)*: Modular XNU extension ABI (`VeloLilu`/`VeloHub`), zero-RootFS-edit `/var` closure, `VeloControl` UI, A/B OTA engine, and 4-layer anti-bloat offline UFS logging (`ramoops` + FIFO quota).
+- **Remaining Platform Extractions** *(incubating in `UniXNU-qvanise`)*:
   - `Adreno750` (36-bit `TCR2.PS`, `kind=16`, HWSCHED, `>80`-IB packet splitting)
-  - `QcomWcn7850` (Wi-Fi 7 `ath12k` + Hamilton BT 5.4, pin/PCIe driven by DTS)
-  - `QcomAudioAndSensors` (ADSP AudioReach + SEE HID bridge + pluggable codec/touch tables)
   - `Sm8650DpuDisplay` (zero-copy `dpu-scanout` + parameterized Dual-DSI VFP/HFP refresh switching)
 
 ### Layer 4 — Thin Device Repositories & Harvesters

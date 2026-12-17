@@ -38,8 +38,9 @@ flowchart LR
 
 | Device | SoC / GPU | Target OS | Support Summary | Port &amp; Detailed Report |
 | :--- | :--- | :--- | :--- | :--- |
-| **nubia Pad Pro (`qvanise`)** | Snapdragon 8 Gen 3 (`SM8650` / Adreno 750) | `iPadOS 27.2.1 (24B156)` &amp; `iPadOS 18.6.2 (22G100)` | **GPU 100%** (UBWC 4.0 Direct Scanout · GMU HW Preempt · up to `120.0 FPS`), **Native 16KB XNU** + Dual-OS Profiles (`24B156` / `22G100`), Full >4 GiB RAM &amp; Peripherals | [**UniXNU-qvanise**](https://github.com/VeloXNU/UniXNU-qvanise) · [27.2.1 Report](https://github.com/VeloXNU/UniXNU-qvanise/blob/main/docs/PROGRESS-REPORT-REV46.md) · [18.6.2 Report](https://github.com/VeloXNU/UniXNU-qvanise/blob/main/docs/PROGRESS-REPORT-IPADOS18.md) |
-| *Add Your Device* | Snapdragon `SM8250–SM8750+` | `iOS / iPadOS` | Format-2 `board.toml` + Android Harvester + reusable L3 drivers | [**UniXNU-device-template**](https://github.com/VeloXNU/UniXNU-device-template) |
+| **nubia Pad Pro (`qvanise`)** | Snapdragon 8 Gen 3 (`SM8650` / Adreno 750) | `iPadOS 27.2.1 (24B156)` &amp; `iPadOS 18.6.2 (22G100)` | **GPU 100%** (UBWC 4.0 Direct Scanout · GMU HW Preempt · Zero-Drop `120.0 FPS` on 18.6.2), **Native 16KB XNU (`rev 52`)**, **VeloBoot** 64G Dual-OS DSU &amp; Full Peripherals | [**UniXNU-qvanise**](https://github.com/VeloXNU/UniXNU-qvanise) · [27.2.1 Report (`rev 52`)](https://github.com/VeloXNU/UniXNU-qvanise/blob/main/docs/PROGRESS-REPORT-REV52.md) · [18.6.2 Report](https://github.com/VeloXNU/UniXNU-qvanise/blob/main/docs/PROGRESS-REPORT-IPADOS18.md) |
+| *Next-Gen Target* | Snapdragon `SM8850` (Adreno 840) | `iOS / iPadOS` | `metal2adreno` **`a8xx` / Adreno 840 (18 MiB GMEM, 619 regs)** backend landed &amp; `fake_a840` Tier 1 tested | [**metal2adreno**](https://github.com/VeloXNU/metal2adreno) |
+| *Add Your Device* | Snapdragon `SM8250–SM8850+` | `iOS / iPadOS` | Format-2 `board.toml` + Android Harvester + reusable L3 drivers | [**UniXNU-device-template**](https://github.com/VeloXNU/UniXNU-device-template) |
 
 ---
 
@@ -47,17 +48,19 @@ flowchart LR
 
 | Repository | Layer | License | Purpose |
 | :--- | :---: | :---: | :--- |
-| [**metal2adreno**](https://github.com/VeloXNU/metal2adreno) | L3 | `MIT` | **100% Native `Metal.framework` → Adreno A7xx+ GPU driver** (`UBWC 4.0`, `GMU HW Preempt`, `Descriptor Prefetch`, `ABI 11`, AIR→NIR→`ir3`) |
+| [**metal2adreno**](https://github.com/VeloXNU/metal2adreno) | L3 | `MIT` | **100% Native `Metal.framework` → Adreno A750 &amp; A840 (`SM8850`, 18 MiB GMEM) GPU driver** (`UBWC 4.0`, `GMU HW Preempt`, `ABI 11`, AIR→NIR→`ir3`) |
 | [**QcomMemorySetup**](https://github.com/VeloXNU/QcomMemorySetup) | L3 | `BSD-2-Clause-Patent` | Generic Qualcomm >4 GiB physical RAM discovery probe, UEFI DXE & XNU adoption driver |
 | [**QcomUfs**](https://github.com/VeloXNU/QcomUfs) | L3 | `BSD-2-Clause-Patent` | Portable JEDEC UFSHCI & Qualcomm UFS storage driver (`512 KiB` bounce DMA, `128 KiB` `vroot`, `ReadAheadCache`) |
 | [**QcomAppsSmmu**](https://github.com/VeloXNU/QcomAppsSmmu) | L3 | `BSD-2-Clause-Patent` | Decoupled Qualcomm APPS SMMU Stage-1 takeover & multi-client stream manager |
-| [**VeloBootUI**](https://github.com/VeloXNU/VeloBootUI) | L3 | `BSD-2-Clause-Patent` | Freestanding C99 32-bit framebuffer boot progress UI library (adaptive layout, console, ASan/UBSan) |
-| [**QcomUsbLink**](https://github.com/VeloXNU/QcomUsbLink) | L3 | `BSD-2-Clause-Patent` | Universal dual-mode Qualcomm DWC3 USB3 &amp; 3-log (`firmware`/`kernel`/`ios`) LZ4/CRC32C module |
+| [**VeloBootUI**](https://github.com/VeloXNU/VeloBootUI) | L3 | `BSD-2-Clause-Patent` | Freestanding C99 boot progress UI + `VeloBoot` Dual-OS DSU discovery &amp; Turbo USB Flash (`1209:5642`) |
+| [**QcomUsbLink**](https://github.com/VeloXNU/QcomUsbLink) | L3 | `BSD-2-Clause-Patent` | Universal dual-mode Qualcomm DWC3 USB3, `QUL_CTRL_REBOOT` &amp; 3-log (`firmware`/`kernel`/`ios`) LZ4/CRC32C module |
 | [**UniXNU-device-template**](https://github.com/VeloXNU/UniXNU-device-template) | L4 | `BSD-2-Clause-Patent` | Turnkey Format-2 device skeleton + read-only Android hardware harvester |
-| [**UniXNU-qvanise**](https://github.com/VeloXNU/UniXNU-qvanise) | L4 | `BSD-2-Clause-Patent` | Reference SM8650 **`iPadOS 27.2.1 (24B156)`** 16KB XNU port (`qvanise`, blob-free, **`rev 46`**) |
+| [**UniXNU-qvanise**](https://github.com/VeloXNU/UniXNU-qvanise) | L4 | `BSD-2-Clause-Patent` | Reference SM8650 **`iPadOS 27.2.1 (24B156)`** &amp; **`18.6.2`** 16KB XNU port (`qvanise`, **`rev 52`**, 64G DSU) |
 | [**uefi-qvanise**](https://github.com/VeloXNU/uefi-qvanise) | L4 | `BSD-2-Clause-Patent` | Reference Mu/UEFI integration, TOML `boot-args` loader & `30s/45s` Guard Watchdog |
 | [**VeloBench**](https://github.com/VeloXNU/VeloBench) | L0 | `BSD-2-Clause-Patent` | Brick-safe HIL testbench (`fastboot boot` only, USB port isolation, 7-layer EDL recovery, React UI) |
 | [**VeloKit**](https://github.com/VeloXNU/VeloKit) | L0 | `BSD-2-Clause-Patent` | Zero-context multi-agent lane orchestrator (`lane` → `pack` → `run` → tamper-proof `promote`) |
+
+> **Upcoming Standalone Modules** *(exported &amp; CI-verified locally, pending repository publication)*: `QcomPeripherals` (Wi-Fi 7, BT 5.4, Audio, Thermal, Battery, Sensors, Biometrics), `QcomCamera` (`OV13B10` / `OV20B40` + `CMCapture` + Metal/NEON ISP), `VeloLoop` (`VeloLilu`/`VeloHub`/OTA), and `VeloLog` (anti-bloat UFS log engine).
 
 ---
 
