@@ -24,7 +24,7 @@
 ```mermaid
 flowchart LR
   L4["<b>L4 · Device Ports</b><br/>UniXNU-device-template<br/>UniXNU-qvanise · uefi-qvanise"]
-  L3["<b>L3 · Generic Drivers &amp; UI</b><br/>metal2adreno · QcomMemorySetup · QcomUsbLink<br/>QcomUfs · QcomAppsSmmu · VeloBootUI"]
+  L3["<b>L3 · Generic Drivers &amp; UI</b><br/>metal2adreno · QcomMemorySetup · QcomUsbLink<br/>QcomUfs · QcomAppsSmmu · VeloBootUI · VeloLoop<br/>QcomPeripherals · QcomCamera · VeloLog"]
   L2["<b>L1–L2 · Core &amp; SoC</b><br/>XNU Patch Series<br/>Shared SoC Base"]
   L0["<b>L0 · HIL &amp; Lanes</b><br/>VeloBench · VeloKit"]
 
@@ -54,13 +54,15 @@ flowchart LR
 | [**QcomAppsSmmu**](https://github.com/VeloXNU/QcomAppsSmmu) | L3 | `BSD-2-Clause-Patent` | Decoupled Qualcomm APPS SMMU Stage-1 takeover & multi-client stream manager |
 | [**VeloBootUI**](https://github.com/VeloXNU/VeloBootUI) | L3 | `BSD-2-Clause-Patent` | Freestanding C99 boot progress UI + `VeloBoot` Dual-OS DSU discovery &amp; Turbo USB Flash (`1209:5642`) |
 | [**QcomUsbLink**](https://github.com/VeloXNU/QcomUsbLink) | L3 | `BSD-2-Clause-Patent` | Universal dual-mode Qualcomm DWC3 USB3, `QUL_CTRL_REBOOT` &amp; 3-log (`firmware`/`kernel`/`ios`) LZ4/CRC32C module |
+| [**QcomPeripherals**](https://github.com/VeloXNU/QcomPeripherals) | L3 | `BSD-2-Clause-Patent` | Unified SM8650/SM8550 peripherals stack (Wi-Fi 7, BT 5.4, Audio, Thermal, Battery, Sensors, Haptics, Biometrics) |
+| [**QcomCamera**](https://github.com/VeloXNU/QcomCamera) | L3 | `BSD-2-Clause-Patent` | Standalone Qualcomm CAMSS + CSIPHY v2.2.0 (`OV13B10`/`OV20B40`) + Metal/NEON ISP + Apple `CMCapture` camera stack |
+| [**VeloLoop**](https://github.com/VeloXNU/VeloLoop) | L3 | `BSD-2-Clause-Patent` | Cross-device modular kernel ABI (`VeloLilu`/`VeloHub`), zero-RootFS-edit `/var` closure, `VeloControl` app &amp; A/B OTA |
+| [**VeloLog**](https://github.com/VeloXNU/VeloLog) | L3 | `BSD-2-Clause-Patent` | Hardware-agnostic offline UFS log engine with 4-layer anti-bloat compaction, FIFO quota eviction &amp; DT `ramoops` |
 | [**UniXNU-device-template**](https://github.com/VeloXNU/UniXNU-device-template) | L4 | `BSD-2-Clause-Patent` | Turnkey Format-2 device skeleton + read-only Android hardware harvester |
 | [**UniXNU-qvanise**](https://github.com/VeloXNU/UniXNU-qvanise) | L4 | `BSD-2-Clause-Patent` | Reference SM8650 **`iPadOS 27.2.1 (24B156)`** &amp; **`18.6.2`** 16KB XNU port (`qvanise`, **`rev 52`**, 64G DSU) |
 | [**uefi-qvanise**](https://github.com/VeloXNU/uefi-qvanise) | L4 | `BSD-2-Clause-Patent` | Reference Mu/UEFI integration, TOML `boot-args` loader & `30s/45s` Guard Watchdog |
 | [**VeloBench**](https://github.com/VeloXNU/VeloBench) | L0 | `BSD-2-Clause-Patent` | Brick-safe HIL testbench (`fastboot boot` only, USB port isolation, 7-layer EDL recovery, React UI) |
 | [**VeloKit**](https://github.com/VeloXNU/VeloKit) | L0 | `BSD-2-Clause-Patent` | Zero-context multi-agent lane orchestrator (`lane` → `pack` → `run` → tamper-proof `promote`) |
-
-> **Upcoming Standalone Modules** *(exported &amp; CI-verified locally, pending repository publication)*: `QcomPeripherals` (Wi-Fi 7, BT 5.4, Audio, Thermal, Battery, Sensors, Biometrics), `QcomCamera` (`OV13B10` / `OV20B40` + `CMCapture` + Metal/NEON ISP), `VeloLoop` (`VeloLilu`/`VeloHub`/OTA), and `VeloLog` (anti-bloat UFS log engine).
 
 ---
 

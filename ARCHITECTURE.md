@@ -27,9 +27,9 @@ VeloXNU is structured so that adding a new Qualcomm Snapdragon device requires *
 - **`QcomAppsSmmu`** *(published)*: Decoupled Qualcomm APPS SMMU Stage-1 takeover & multi-client stream manager for UFS, DPU, Wi-Fi, and Sensors.
 - **`QcomUsbLink`** *(published)*: Universal dual-mode Qualcomm DWC3 USB3 (`QUL_CTRL_REBOOT`, runtime mode switching) & 3-log (`firmware`/`kernel`/`ios`) LZ4/CRC32C module with clean handoff to native `usbmuxd`.
 - **`VeloBootUI`** *(published)*: Freestanding C99 32-bit framebuffer boot progress UI library **plus** `VeloBoot` Dual-OS DSU discovery (`VeloDsuDiscover`) and `1209:5642` Turbo USB Flash Mode (`VeloFlashProto` + DWC3 Raw Bulk).
-- **`QcomPeripherals`** *(extracted standalone module, ASan/UBSan host suite)*: Unified hardware-abstracted SM8650/SM8550 peripherals stack covering Wi-Fi 7 (`Ath12kWifi`), Bluetooth 5.4 (`QcaBluetooth`), Audio (`AW882xx` + `WCD939x` + `QcomAudio.driver`), TSENS v2 thermal, PMIC GLINK battery, ADSP SEE sensors, haptics, and biometrics.
-- **`QcomCamera`** *(extracted standalone module, ASan/UBSan host suite)*: Layered Qualcomm CAMSS + CSIPHY v2.2.0 (`OV13B10`/`OV20B40`) + Metal/NEON ISP + Apple `CMCapture` (`FigCaptureDevice`/`FigCaptureStream`) camera stack for iPadOS 18 & 27.
-- **`VeloLoop` & `VeloLog`** *(extracted standalone modules, ASan/UBSan host suites)*: Modular XNU extension ABI (`VeloLilu`/`VeloHub`), zero-RootFS-edit `/var` closure, `VeloControl` UI, A/B OTA engine, and 4-layer anti-bloat offline UFS logging (`ramoops` + FIFO quota).
+- **`QcomPeripherals`** *(published)*: Unified hardware-abstracted SM8650/SM8550 peripherals stack covering Wi-Fi 7 (`Ath12kWifi`), Bluetooth 5.4 (`QcaBluetooth`), Audio (`AW882xx` + `WCD939x` + `QcomAudio.driver`), TSENS v2 thermal, PMIC GLINK battery, ADSP SEE sensors, haptics, and biometrics.
+- **`QcomCamera`** *(published)*: Layered Qualcomm CAMSS + CSIPHY v2.2.0 (`OV13B10`/`OV20B40`) + Metal/NEON ISP + Apple `CMCapture` (`FigCaptureDevice`/`FigCaptureStream`) camera stack for iPadOS 18 & 27.
+- **`VeloLoop` & `VeloLog`** *(published)*: Modular XNU extension ABI (`VeloLilu`/`VeloHub`), zero-RootFS-edit `/var` closure, `VeloControl` UI, A/B OTA engine, and 4-layer anti-bloat offline UFS logging (`ramoops` + FIFO quota).
 - **Remaining Platform Extractions** *(incubating in `UniXNU-qvanise`)*:
   - `Adreno750` (36-bit `TCR2.PS`, `kind=16`, HWSCHED, `>80`-IB packet splitting)
   - `Sm8650DpuDisplay` (zero-copy `dpu-scanout` + parameterized Dual-DSI VFP/HFP refresh switching)
